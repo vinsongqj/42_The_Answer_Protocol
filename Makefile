@@ -1,12 +1,13 @@
-CPP		 = c++
-CPPFLAGS = -std=c++17 -Wall -Wextra -Werror -g
-SRC		 = src/main.cpp
+CXX		 = c++
+CXXFLAGS = -std=c++17 -Wall -Wextra -Werror -g
+SRC		 = $(wildcard src/*.cpp)
+HDR		 = $(wildcard src/*.hpp)
 NAME	 = server
 
 all: $(NAME)
 
-$(NAME): $(SRC)
-	$(CPP) $(CPPFLAGS) $(SRC) -o $(NAME)
+$(NAME): $(SRC) $(HDR)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(NAME)
 
 run-server: all
 	./$(NAME)
